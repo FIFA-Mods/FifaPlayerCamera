@@ -92,22 +92,22 @@ public:
         zoomLimit = GetPrivateProfileIntW(L"MAIN", L"ZOOM_LIMIT", 400, settingsFile.c_str()); // original 1450
         zoomStep = GetPrivateProfileIntW(L"MAIN", L"ZOOM_STEP", 20, settingsFile.c_str()); // original 182
         if (v.id() == ID_FIFA07_1100_RLD) {
-            patch::SetUInt(0x43F951 + 1, zoomLimit); // in Camera::MoveFreeCamera(int, int, int)
-            patch::SetUInt(0x43F962 + 1, zoomLimit); // in Camera::MoveFreeCamera(int, int, int)
+            patch::SetUInt(0x43F951 + 1, zoomLimit); // in Camera::MoveFreeCamera()
+            patch::SetUInt(0x43F962 + 1, zoomLimit); // in Camera::MoveFreeCamera()
             patch::SetUInt(0x4A4EC5 + 1, zoomStep); // in FeReplay::UpdateFreeCam()
-            patch::RedirectCall(0x44235A, OnGetCamFocus07); // in CameraPipeline::RunTargetGen(CameraPipeline::TargetType, CamCoord *, int, int)
+            patch::RedirectCall(0x44235A, OnGetCamFocus07); // in CameraPipeline::RunTargetGen()
         }
         else if (v.id() == ID_FIFA08_1200_VTY || v.id() == ID_FIFA08_1200_BFF) {
-            patch::SetUInt(0x16652CD + 2, zoomLimit); // in Camera::MoveFreeCamera(int, int, int)
+            patch::SetUInt(0x16652CD + 2, zoomLimit); // in Camera::MoveFreeCamera()
             patch::SetUInt(0x4A95B5 + 1, zoomStep); // in FeReplay::UpdateFreeCam()
-            patch::RedirectCall(0x444302, OnGetCamFocus08); // in CameraPipeline::RunTargetGen(CameraPipeline::TargetType, CamCoord *, int, int)
+            patch::RedirectCall(0x444302, OnGetCamFocus08); // in CameraPipeline::RunTargetGen()
             OrigSetCameraZoomLimit = patch::RedirectJump(0x1665335, OnSetCameraZoomLimit); // CameraPipeline::SetSetting()
         }
         else if (v.id() == ID_FIFA10_1000_RZR) {
-            patch::SetUInt(0x1429BE9 + 1, zoomLimit); // in Camera::MoveFreeCamera(int, int, int)
-            patch::SetUInt(0x1429BFE + 1, zoomLimit); // in Camera::MoveFreeCamera(int, int, int)
+            patch::SetUInt(0x1429BE9 + 1, zoomLimit); // in Camera::MoveFreeCamera()
+            patch::SetUInt(0x1429BFE + 1, zoomLimit); // in Camera::MoveFreeCamera()
             patch::SetUInt(0x47E7D5 + 1, zoomStep); // in FeReplay::UpdateFreeCam()
-            patch::RedirectCall(0x411156, OnGetCamFocus10); // in CameraPipeline::RunTargetGen(CameraPipeline::TargetType, CamCoord *, int, int)
+            patch::RedirectCall(0x411156, OnGetCamFocus10); // in CameraPipeline::RunTargetGen()
         }
     }
 } playerCamera;
